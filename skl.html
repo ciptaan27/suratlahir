@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Surat Keterangan Lahir - RS Puri Asih</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Halaman A4 fix ukuran (print & pdf) */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            margin: 0 auto 8mm auto;
+            /* jarak antar halaman saat preview */
+            page-break-after: always;
+            /* pastikan tiap .page jadi 1 halaman */
+        }
+
+        .content {
+            padding: 12mm 16mm;
+            /* margin dalam halaman */
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .page {
+                margin: 0;
+            }
+
+            #skl-preview {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto bg-white p-10 rounded-lg shadow-md border border-gray-300">
+        <h1 class="text-2xl font-bold text-center mb-6">Formulir Surat Keterangan Lahir (SKL)</h1>
+
+        <!-- FORM INPUT -->
+        <form id="sklForm" class="no-print space-y-3">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="font-semibold">Nama Dokter Sp.OG</label>
+                    <input id="dokter" type="text" class="w-full border rounded p-2" placeholder="dr. Nama Dokter" />
+                </div>
+                <div>
+                    <label class="font-semibold">Nama Bayi</label>
+                    <input id="namaBayi" type="text" class="w-full border rounded p-2" placeholder="Nama Bayi" />
+                </div>
+                <div>
+                    <label class="font-semibold">Jenis Kelamin</label>
+                    <select id="jenisKelamin" class="w-full border rounded p-2">
+                        <option>Laki-laki</option>
+                        <option>Perempuan</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="font-semibold">Nama Ibu</label>
+                    <input id="namaIbu" type="text" class="w-full border rounded p-2" placeholder="Nama Ibu" />
+                </div>
+                <div>
+                    <label class="font-semibold">Nama Ayah</label>
+                    <input id="namaAyah" type="text" class="w-full border rounded p-2" placeholder="Nama Ayah" />
+                </div>
+                <div class="col-span-2">
+                    <label class="font-semibold">Alamat</label>
+                    <input id="alamat" type="text" class="w-full border rounded p-2" placeholder="Alamat lengkap" />
+                </div>
+                <div>
+                    <label class="font-semibold">Tanggal Lahir</label>
+                    <input id="tanggalLahir" type="date" class="w-full border rounded p-2" />
+                </div>
+                <div>
+                    <label class="font-semibold">Jam Lahir <span class="text-sm text-gray-600">(Waktu Indonesia
+                            Barat)</span></label>
+                    <input id="jamLahir" type="time" class="w-full border rounded p-2" placeholder="08:45" />
+                </div>
+                <div>
+                    <label class="font-semibold">Kelahiran ke</label>
+                    <input id="kelahiranKe" type="number" class="w-full border rounded p-2" placeholder="1" />
+                </div>
+                <div>
+                    <label class="font-semibold">Berat Badan (gram)</label>
+                    <input id="beratBadan" type="number" class="w-full border rounded p-2" placeholder="3000" />
+                </div>
+                <div>
+                    <label class="font-semibold">Panjang Badan (cm)</label>
+                    <input id="panjangBadan" type="number" class="w-full border rounded p-2" placeholder="50" />
+                </div>
+                <div>
+                    <label class="font-semibold">Kembar</label>
+                    <select id="kembar" class="w-full border rounded p-2">
+                        <option value="Tidak" selected>Tidak</option>
+                        <option value="Ya">Ya</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="no-print mt-8 flex flex-col items-center space-y-4">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button type="button" onclick="saveData()"
+                        class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 w-40">
+                        💾 <span class="font-semibold">Simpan</span>
+                    </button>
+
+                    <button type="button" onclick="showSKL()"
+                        class="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 w-40">
+                        👁️ <span class="font-semibold">Tampilkan</span>
+                    </button>
+                </div>
+
+                <div class="flex justify-center">
+                    <button type="button" onclick="clearData()"
+                        class="flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 w-40">
+                        🗑️ <span class="font-semibold">Hapus</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- PREVIEW SKL (2 Halaman) -->
+        <div id="skl-preview" class="hidden">
+
+            <!-- ===== Halaman 1 ===== -->
+            <div class="page">
+                <div class="content text-base leading-loose">
+                    <div class="text-center border-b pb-3 mb-6">
+                        <h2 class="font-bold text-xl uppercase">RS PURI ASIH</h2>
+                        <p class="text-base">Jl. Jatisari No.3, Karawang | Telp. (0264) 361545</p>
+                        <p class="font-semibold mt-1">SURAT KETERANGAN KELAHIRAN</p>
+                        <p class="text-base">No. <span id="outNomorSKL"></span></p>
+                    </div>
+
+                    <p>Yang bertanda tangan di bawah ini:</p>
+                    <p class="ml-8 mt-1">Profesi: <strong>Dokter Spesialis Kandungan</strong></p>
+                    <p class="ml-8">Nama: <strong id="outDokter"></strong></p>
+
+                    <p class="mt-6">Menerangkan bahwa telah lahir seorang bayi dengan data sebagai berikut:</p>
+                    <div class="ml-8 mt-3 space-y-1.5 leading-loose">
+                        <p>Nama Bayi: <strong id="outNamaBayi"></strong></p>
+                        <p>Jenis Kelamin: <span id="outJenisKelamin"></span></p>
+                        <p>Anak dari Nyonya: <strong id="outNamaIbu"></strong></p>
+                        <p>Dan Tuan: <strong id="outNamaAyah"></strong></p>
+                        <p>No. Rekam Medis Ibu: <strong id="outNoRM"></strong></p>
+                        <p>Alamat: <span id="outAlamat"></span></p>
+                        <p>Tanggal Lahir: <span id="outTanggalLahir"></span></p>
+                        <p>Jam: <span id="outJamLahir"></span> WIB</p>
+                        <p>Kelahiran ke: <span id="outKelahiranKe"></span></p>
+                        <p>Berat Badan: <span id="outBeratBadan"></span> gram</p>
+                        <p>Panjang Badan: <span id="outPanjangBadan"></span> cm</p>
+                        <p>Kembar: <span id="outKembar"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Halaman 2 (Sidik Kaki + TTD) ===== -->
+            <div class="page">
+                <div class="content text-base leading-relaxed">
+                    <div class="text-center mb-6">
+                        <p class="font-semibold underline">SIDIK TELAPAK KAKI BAYI</p>
+                    </div>
+
+                    <!-- SIDIK KAKI -->
+                    <div class="grid grid-cols-2 gap-10 text-center" style="page-break-inside: avoid;">
+                        <div>
+                            <p class="font-semibold mb-3">SIDIK KAKI KIRI</p>
+                            <div class="border flex items-center justify-center text-gray-400"
+                                style="height: 100mm; width: 90mm; margin: auto;">
+                                [Sidik Kaki Kiri]
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-3">SIDIK KAKI KANAN</p>
+                            <div class="border flex items-center justify-center text-gray-400"
+                                style="height: 100mm; width: 90mm; margin: auto;">
+                                [Sidik Kaki Kanan]
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- JEMPOL IBU -->
+                    <div class="grid grid-cols-2 mt-14 text-center" style="page-break-inside: avoid;">
+                        <div>
+                            <p class="font-semibold mb-2">JEMPOL TANGAN KIRI IBU</p>
+                            <div class="border flex items-center justify-center text-gray-400"
+                                style="height: 30mm; margin: 0 25mm;">[Sidik Jempol]</div>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">JEMPOL TANGAN KANAN IBU</p>
+                            <div class="border flex items-center justify-center text-gray-400"
+                                style="height: 30mm; margin: 0 25mm;">[Sidik Jempol]</div>
+                        </div>
+                    </div>
+
+                    <!-- TANDA TANGAN -->
+                    <div class="text-right mt-20">
+                        <p>Karawang, <span id="outTanggalSekarang"></span></p>
+                        <p class="font-semibold">Dokter Penolong Persalinan</p>
+                        <div style="height: 22mm;"></div>
+                        <p class="font-semibold underline" id="outDokterTtd"></p>
+                    </div>
+
+                    <div class="text-center mt-8 no-print">
+                        <button onclick="window.print()"
+                            class="bg-teal-600 hover:bg-teal-700 text-white px-6 py-2 rounded">
+                            🖨️ Cetak SKL
+                        </button>
+                    </div>
+                </div>
+
+                <script>
+                    function downloadPDF() {
+                        showSKL(); // isi data dulu
+                        const element = document.getElementById("skl-preview");
+                        const opt = {
+                            margin: 0,
+                            filename: 'Surat_Keterangan_Lahir.pdf',
+                            image: { type: 'jpeg', quality: 1 },
+                            html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+                            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                            pagebreak: { mode: ['avoid-all'] }
+                        };
+                        html2pdf().from(element).set(opt).save();
+                    }
+
+                    function generateNoRM() {
+                        const bulan = String(new Date().getMonth() + 1).padStart(2, "0");
+                        const tahun = new Date().getFullYear();
+                        let rmCounter = localStorage.getItem("rmCounter") || 0;
+                        rmCounter = parseInt(rmCounter) + 1;
+                        localStorage.setItem("rmCounter", rmCounter);
+                        return `RM-${tahun}${bulan}-${String(rmCounter).padStart(3, "0")}`;
+                    }
+
+                    function generateNomorSKL() {
+                        const bulan = String(new Date().getMonth() + 1).padStart(2, "0");
+                        const tahun = new Date().getFullYear();
+                        let sklCounter = localStorage.getItem("sklCounter") || 0;
+                        sklCounter = parseInt(sklCounter) + 1;
+                        localStorage.setItem("sklCounter", sklCounter);
+                        return `${String(sklCounter).padStart(3, "0")}/SKL/06H/RSPA/${bulan}/${tahun}`;
+                    }
+
+                    function saveData() {
+                        const fields = [
+                            "dokter", "namaBayi", "jenisKelamin", "namaIbu", "namaAyah",
+                            "alamat", "tanggalLahir", "jamLahir", "kelahiranKe", "beratBadan",
+                            "panjangBadan", "kembar"
+                        ];
+                        const data = {};
+                        fields.forEach(id => data[id] = document.getElementById(id).value);
+
+                        data.noRM = generateNoRM();
+                        data.nomorSKL = generateNomorSKL();
+
+                        localStorage.setItem("sklData", JSON.stringify(data));
+                        alert(`✅ Data berhasil disimpan!\nNo RM: ${data.noRM}\nNo SKL: ${data.nomorSKL}`);
+                    }
+
+                    function showSKL() {
+                        const data = JSON.parse(localStorage.getItem("sklData")) || {};
+                        const get = id => document.getElementById(id).value || data[id] || "";
+                        document.getElementById("outNomorSKL").textContent = data.nomorSKL || "-";
+                        document.getElementById("outNoRM").textContent = data.noRM || "-";
+                        document.getElementById("outDokter").textContent = get("dokter");
+                        document.getElementById("outDokterTtd").textContent = get("dokter");
+                        document.getElementById("outNamaBayi").textContent = get("namaBayi");
+                        document.getElementById("outJenisKelamin").textContent = get("jenisKelamin");
+                        document.getElementById("outNamaIbu").textContent = get("namaIbu");
+                        document.getElementById("outNamaAyah").textContent = get("namaAyah");
+                        document.getElementById("outAlamat").textContent = get("alamat");
+                        document.getElementById("outTanggalLahir").textContent = new Date(get("tanggalLahir")).toLocaleDateString("id-ID");
+                        document.getElementById("outJamLahir").textContent = get("jamLahir");
+                        document.getElementById("outKelahiranKe").textContent = get("kelahiranKe");
+                        document.getElementById("outBeratBadan").textContent = get("beratBadan");
+                        document.getElementById("outPanjangBadan").textContent = get("panjangBadan");
+                        document.getElementById("outKembar").textContent = get("kembar");
+                        document.getElementById("outTanggalSekarang").textContent =
+                            new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
+
+                        document.getElementById("skl-preview").classList.remove("hidden");
+                        window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+                    }
+
+                    function clearData() {
+                        if (confirm("Yakin ingin menghapus data yang tersimpan?")) {
+                            localStorage.removeItem("sklData");
+                            document.getElementById("sklForm").reset();
+                            alert("🗑️ Data berhasil dihapus!");
+                        }
+                    }
+
+                    window.onload = () => {
+                        const saved = JSON.parse(localStorage.getItem("sklData"));
+                        if (saved) {
+                            for (let key in saved) {
+                                if (document.getElementById(key)) {
+                                    document.getElementById(key).value = saved[key];
+                                }
+                            }
+                        }
+                    };
+                </script>
+</body>
+
+</html>
